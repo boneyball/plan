@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 reading</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reading">
+<meta name="theme-color" content="#f8b8a3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#7a4438" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1114);--ink:light-dark(#2a1216,#fbeae4);--soft:light-dark(#75565a,#c9a9a5);--line:light-dark(#ecdcd8,#45292d);--hero:light-dark(#f8b8a3,#7a4438);--heroink:light-dark(#2a1216,#fff0ea);--act:light-dark(#0b5563,#7fd0dd);--onact:light-dark(#fff,#0c2a30);--wood:light-dark(#a35a44,#4d281f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:34px}h2{font-size:23px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.in{max-width:860px;margin:auto;padding-inline:16px}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--act);color:var(--onact);font-weight:700}
+.btn.q{background:none;color:var(--act);padding-inline:4px}
+.c0{background:#7dbdb4;color:#2a1216}.c1{background:#f6d27a;color:#2a1216}.c2{background:#fff3e0;color:#2a1216}.c3{background:#b3202c;color:#fff}.c4{background:#8fd0d6;color:#0b2c33}.c5{background:#bb9fd0;color:#2a1216}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--hero);color:var(--heroink);padding-block:20px 26px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+nav{display:flex;gap:4px}
+nav a{display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:inherit;text-decoration:none;font-weight:700}
+nav a[aria-current]{background:var(--heroink);color:var(--hero)}
+.sub{font-weight:600;margin-bottom:14px}
+.covers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cover{border:0;text-align:left;aspect-ratio:2/2.7;border-radius:3px 7px 7px 3px;padding:14px 12px 12px 20px;display:flex;flex-direction:column;position:relative;box-shadow:6px 7px 0 #2a121633}
+.cover::before{content:"";position:absolute;inset:0 auto 0 8px;width:2px;background:currentColor;opacity:.25}
+.cover b{font:400 19px/1.12 "Young Serif",Georgia,serif;overflow-wrap:break-word}
+.cover span{font-size:13px;line-height:1.25;margin-top:6px}
+.cover i{margin-top:auto;font-style:normal;font-size:13px;font-weight:700}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden;display:block;margin-top:4px}
+.bar u{display:block;height:100%;background:currentColor}
+@media(max-width:560px){.covers.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.covers.n3 .cover{padding:10px 7px 9px 15px}.covers.n3 b{font-size:15px}.covers.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.covers.n4 .cover{aspect-ratio:1.35}}
+</style>
+<header class="hero"><div class="in">
+<div class="top"><h1>2027 reading</h1><nav><a href="#now" id="t-now">Now</a><a href="#shelf" id="t-shelf">Shelf</a></nav></div>
+<p class="sub" id="sub">Opening your list…</p>
+<div id="hero"></div>
+</div></header>
+<style>
+.shelf{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.slot{height:190px;display:grid;grid-template-rows:minmax(0,1fr) 24px;justify-items:center;margin-bottom:12px}
+.slot small{width:100%;background:var(--wood);color:#fff;font-size:13px;font-weight:700;line-height:24px;padding-left:4px;white-space:nowrap}
+.spine{align-self:end}.spine.dim{opacity:.22}
+.spine{width:calc(100% - 3px);border:0;border-radius:3px 3px 0 0;padding:10px 0 8px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.spine span{writing-mode:vertical-rl;font-size:13px;line-height:1.1;font-weight:700;max-height:100%;text-align:left;overflow:hidden}
+.spine.ok{padding-bottom:34px}
+.spine.ok::after{content:"✓";position:absolute;inset:auto 0 0;background:#fff;color:#0b5563;font-weight:700;text-align:center;line-height:26px}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(8,minmax(0,1fr))}.slot{height:172px}}
+main{padding-block:26px 70px}
+section{margin-bottom:34px}
+.goal{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);cursor:pointer;padding-block:8px}
+.goal input{appearance:none;flex:none;width:28px;height:28px;margin:0;border:2px solid var(--act);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.goal input:checked{background:var(--act)}.goal input:checked::after{content:"✓";color:var(--onact);font-weight:700}
+.goal div{flex:1}.goal b{display:block;line-height:1.3}.goal small{font-size:15px;color:var(--soft)}
+.goal:has(:checked) div{opacity:.55;text-decoration:line-through}
+.goal button{border:0;background:none;color:var(--soft);min-width:44px;min-height:44px;font-size:22px}
+details{border-top:1px solid var(--line)}
+summary{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;min-height:56px;cursor:pointer;font-weight:700;list-style:none;color:var(--act)}
+summary::-webkit-details-marker{display:none}summary .bar{margin:0;height:12px;border-radius:6px}
+h3{font:700 15px/1.3 Figtree,sans-serif;color:var(--soft);padding-top:14px}
+form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding-block:12px}
+label.f{display:grid;gap:4px;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--soft);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
+.row{width:100%;display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);min-height:62px;padding:8px 0}
+.row em{width:14px;height:40px;border-radius:2px;box-shadow:0 0 0 1px var(--line)}.row b{display:block;line-height:1.3}.row small{font-size:14px;color:var(--soft)}.row strong{color:var(--act);font-size:15px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:14px}
+.chips button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:600}.chips [aria-pressed=true]{background:var(--act);color:var(--onact)}
+.hero .chips{margin-block:0 16px}.hero .chips button{border-color:currentColor;color:var(--heroink);display:flex;align-items:center;gap:8px;padding:0 12px}.hero .chips [aria-pressed=true]{background:var(--heroink);color:var(--hero)}
+.chips em{width:14px;height:20px;border-radius:2px;box-shadow:0 0 0 1px #2a121655}
+dialog{width:min(480px,calc(100vw - 24px));max-height:90vh;overflow:auto;border:0;border-radius:14px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#2a1216aa}
+.dh{padding:22px 20px}.dh p{margin-top:6px}.db{padding:18px 20px 22px;display:grid;gap:16px}
+.stars{display:flex}.stars button{border:0;background:none;font-size:30px;line-height:1;width:44px;height:44px;color:var(--soft)}.stars .on{color:light-dark(#b3202c,#ff9077)}
+#toast{position:fixed;inset:auto 16px 18px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;font-weight:600}
+</style>
+<main class="in"><div id="body"></div>
+<section id="add" hidden><h2>Add a goal</h2><form id="gf">
+<label class="f">Book<select id="g-book"></select></label>
+<label class="f">What to read<input id="g-text" required maxlength="120" placeholder="Ch. 104–111"></label>
+<label class="f">Due<input id="g-due" type="date" required></label>
+<button class="btn" style="align-self:end">Add goal</button></form></section>
+<details><summary style="display:block;padding-block:16px">Back up or restore</summary>
+<p>Your check-offs, ratings and notes are saved only on this phone.</p>
+<label class="f" style="margin-block:12px">Backup text<textarea id="bk-text" rows="3"></textarea></label>
+<button class="btn" id="bk-save">Copy backup</button> <button class="btn q" id="bk-load">Restore from text</button>
+<p id="bk-msg" role="status" style="margin-top:8px"></p></details></main>
+<dialog id="dlg" aria-labelledby="d-title"><div class="dh" id="d-head"><h2 id="d-title"></h2><p id="d-by"></p></div><div class="db">
+<p id="d-meta"></p><button class="btn" id="d-done"></button>
+<label class="f">Finished on<input type="date" id="d-date"></label>
+<div><b style="font-size:14px">Rating</b><div class="stars" id="d-stars"></div></div>
+<label class="f">Notes<textarea id="d-notes" rows="4" maxlength="5000"></textarea></label>
+<button class="btn q" id="d-close">Close</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="plan.js"></script>
+<script src="store.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],L=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const loc=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const nice=s=>loc(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+let db=null,plan=null,state={},own=[],ready={},sel=null,filter='All',open=new Set(),tt,msg='';
+const st=i=>state[i]||{},view=()=>location.hash==='#shelf'?'shelf':'now';
+const goals=()=>[...(plan?.goals||[]),...own].sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0);
+const book=i=>(plan?.books||[]).find(b=>b.id===i)||{id:i,title:'Book',author:'',color:0,from:1,to:1};
+const K={'Classic fiction':0,'Modern fiction':1,'Nonfiction for fun':2,'Learning':5};
+const kind=b=>b.goal==='Learning'?'Learning':b.type!=='Fiction'?'Nonfiction for fun':b.classic?'Classic fiction':'Modern fiction';
+const span=b=>b.from===b.to?M[b.from-1]:M[b.from-1]+'–'+M[b.to-1];
+const bar=(a,n)=>`<span class="bar"><u style="width:${n?100*a/n:0}%"></u></span>`;
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4000)};
+const chain={};
+function save(id,patch){
+  if(!db||!ready.state)return toast('Still loading. Try again in a moment.'),draw();
+  const old=state[id],next={...st(id),...patch};state[id]=next;draw();
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>db.doc('state/'+id).set(next)).catch(()=>{if(state[id]===next){if(old)state[id]=old;else delete state[id];draw()}toast('That didn’t save. Check your connection and try again.')});
+}
+const gl=g=>`<label class="goal"><input type="checkbox" id="k-${esc(g.id)}" data-g="${esc(g.id)}" ${st(g.id).done?'checked':''}><div><b>${esc(book(g.book).title)}</b><small>${esc(g.text)}</small></div>${g.own?`<button data-x="${esc(g.id)}" aria-label="Delete goal">×</button>`:''}</label>`;
+function now(){
+  const G=goals(),t=iso(new Date()),late=G.filter(g=>g.due<t&&!st(g.id).done),dues=[...new Set(G.filter(g=>g.due>=t).map(g=>g.due))];
+  let wk=dues.slice(0,1);if(wk[0]&&G.filter(g=>g.due===wk[0]).every(g=>st(g.id).done)&&dues[1])wk=dues.slice(0,2);
+  const mo=new Date().getFullYear()<2027?1:new Date().getMonth()+1;
+  let cur=[...new Set(G.filter(g=>wk.includes(g.due)).map(g=>g.book))].map(book);
+  if(!cur.length)cur=plan.books.filter(b=>b.from<=mo&&b.to>=mo&&!st(b.id).done);
+  cur=cur.slice(0,4);
+  const left=wk[0]?Math.round((loc(wk[0])-loc(t))/864e5):0;
+  $('sub').textContent=wk[0]?(left>7?'First goals are due '+nice(wk[0]):'Due '+(left?nice(wk[0]):'today')):'On your table in '+L[mo-1];
+  if(left>7&&G.some(g=>g.due<t))$('sub').textContent='Next goals are due '+nice(wk[0]);
+  $('hero').innerHTML=`<div class="covers n${cur.length}">`+cur.map(b=>{const a=G.filter(g=>g.book===b.id),d=a.filter(g=>st(g.id).done).length;return`<button class="cover c${+b.color||0}" data-b="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.author)}</span><i>${a.length?d+' of '+a.length+bar(d,a.length):span(b)}</i></button>`}).join('')+'</div>';
+  const sec=(h,a)=>a.length?`<section><h2>${h}</h2>${a.map(gl).join('')}</section>`:'';
+  let h=sec('Catch up',late)+wk.map((d,i)=>sec((i?'Next: ':'')+'By '+nice(d),G.filter(g=>g.due===d))).join('');
+  if(!h)h='<section><h2>No goals coming up</h2><p>Add one below, or ask Claude for the next quarter.</p></section>';
+  const ms=[...new Set(G.map(g=>g.due.slice(0,7)))];
+  h+='<section><h2 style="margin-bottom:12px">Progress by month</h2>'+ms.map(m=>{const a=G.filter(g=>g.due.startsWith(m)),d=a.filter(g=>st(g.id).done).length;let p='';return`<details data-m="${m}" ${open.has(m)?'open':''}><summary><span>${L[+m.slice(5)-1]}</span>${bar(d,a.length)}<span>${d} of ${a.length}</span></summary>${a.map(g=>(g.due!==p?(p=g.due,`<h3>${nice(g.due)}</h3>`):'')+gl(g).replace('id="k-','id="m-')).join('')}</details>`}).join('')+'</section>';
+  $('body').innerHTML=h;
+}
+function shelf(){
+  const B=plan.books,n=B.filter(b=>st(b.id).done).length;
+  $('sub').textContent=`${n} of ${B.length} finished`;
+  const F={All:()=>1};for(const k in K)F[k]=b=>kind(b)===k;F.Finished=b=>st(b.id).done;
+  if(!F[filter])filter='All';
+  const a=B.filter(F[filter]);
+  $('hero').innerHTML='<div class="chips">'+Object.keys(F).map(k=>`<button id="f-${k.replace(/ /g,'-')}" data-f="${k}" aria-pressed="${k===filter}">${k in K?`<em class="c${K[k]}"></em>`:''}${k} ${B.filter(F[k]).length}</button>`).join('')+'</div><div class="shelf">'+B.map((b,i)=>`<div class="slot"><button class="spine c${+b.color||0} ${st(b.id).done?'ok':''} ${F[filter](b)?'':'dim'}" style="height:${[96,86,92,82,98,88,94][i%7]}%" data-b="${esc(b.id)}" aria-label="${esc(b.title)}, ${kind(b)}, ${span(b)}"><span>${esc(b.short||b.title)}</span></button><small>${i&&B[i-1].from===b.from?'':M[b.from-1]}</small></div>`).join('')+'</div>';
+  $('body').innerHTML=(a.map(b=>`<button class="row" data-b="${esc(b.id)}"><em class="c${+b.color||0}"></em><span><b>${esc(b.title)}</b><small>${esc(b.author)} · ${kind(b)}</small></span><strong>${st(b.id).done?(st(b.id).rating?'★ '+(+st(b.id).rating):'Read ✓'):span(b)}</strong></button>`).join('')||'<p>Nothing finished yet. Open a book to mark it finished.</p>');
+}
+function draw(){
+  for(const v of['now','shelf'])v===view()?$('t-'+v).setAttribute('aria-current','page'):$('t-'+v).removeAttribute('aria-current');
+  $('add').hidden=!plan||view()!=='now';
+  if(!plan||!ready.state){$('sub').textContent=msg||'Opening your list…';return}
+  const f=document.activeElement?.id;view()==='now'?now():shelf();if(f&&$(f)!==document.activeElement)$(f)?.focus({preventScroll:true});
+  if(sel)meta();
+}
+function meta(){const s=st(sel);$('d-done').textContent=s.done?'Mark as not finished':'Mark as finished';$('d-date').value=s.finished||'';$('d-stars').innerHTML=[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${n<=(s.rating||0)?'on':''}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}
+function show(id,notes){
+  const b=book(id);sel=id;$('d-head').className='dh c'+(+b.color||0);$('d-title').textContent=b.title;$('d-by').textContent=b.author;
+  $('d-meta').textContent=[b.type,b.classic&&'Classic',b.goal,span(b)].filter(Boolean).join(' · ');$('d-notes').value=notes??st(id).notes??'';meta();if(!$('dlg').open)$('dlg').showModal();
+}
+function keep(){if(sel&&$('d-notes').value!==(st(sel).notes||''))save(sel,{notes:$('d-notes').value})}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-b],[data-f],[data-r],[data-x]');if(!t)return;const d=t.dataset;
+  if(d.b)show(d.b);
+  if(d.f){filter=d.f;draw()}
+  if(d.r)save(sel,{rating:st(sel).rating===+d.r?0:+d.r});
+  if(d.x){e.preventDefault();db.doc('goals/'+d.x).delete().then(()=>toast('Goal deleted')).catch(()=>toast('That didn’t delete. Try again.'))}
+});
+document.addEventListener('change',e=>{const g=e.target.dataset?.g;if(g)save(g,{done:e.target.checked})});
+document.addEventListener('toggle',e=>{const m=e.target.dataset?.m;if(m)e.target.open?open.add(m):open.delete(m)},true);
+$('d-done').onclick=()=>{const d=!st(sel).done;save(sel,{done:d,finished:d?st(sel).finished||iso(new Date()):''})};
+$('d-date').onchange=e=>save(sel,{finished:e.target.value});
+$('d-notes').onchange=keep;
+$('d-close').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('close',()=>{keep();sel=null});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('gf').onsubmit=e=>{e.preventDefault();if(!db)return toast('Still loading. Try again in a moment.');
+  const id='own-'+Date.now().toString(36);
+  db.doc('goals/'+id).set({book:$('g-book').value,text:$('g-text').value.trim(),due:$('g-due').value}).then(()=>{$('g-text').value='';toast('Goal added')}).catch(()=>toast('That didn’t save. Try again.'))};
+addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
+async function start(h){
+  h=h||{};if(h.filter)filter=h.filter;(h.open||[]).forEach(m=>open.add(m));draw();
+  const slow=setTimeout(()=>{if(!plan||!ready.state){msg='This is taking a while. Check your connection, then reopen the page.';draw()}},10000);
+  db=await window.claude?.use?.('db')??null;
+  if(!db){clearTimeout(slow);msg='Your list can’t be opened here. Open this page on claude.ai while signed in.';return draw()}
+  const bad=()=>{msg='Your list didn’t load. Reopen the page to try again.';draw()};
+  db.doc('plan/main').onSnapshot(s=>{if(!s.exists){if(!s.metadata?.fromCache){msg='No books here yet. Ask Claude to add your list.';draw()}return}
+    const p=s.data();plan={...p,books:(p.books||[]).map(b=>({...b,color:K[kind(b)]})).sort((a,b)=>a.from-b.from||a.to-b.to)};const v=$('g-book').value||h.gb;$('g-book').innerHTML=plan.books.map(b=>`<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('');if(v)$('g-book').value=v;draw();
+    if(h.sel){show(h.sel,h.notes);h.sel=null}},bad);
+  db.collection('state').onSnapshot(q=>{const n={};q.docs.forEach(d=>n[d.id]=d.data());state=n;if(!q.metadata?.fromCache||q.docs.length)ready.state=true;draw()},bad);
+  db.collection('goals').onSnapshot(q=>{own=q.docs.map(d=>({...d.data(),id:d.id,own:true})).filter(g=>/^\d{4}-\d\d-\d\d$/.test(g.due));draw()},()=>{});
+  if(h.gt)$('g-text').value=h.gt;if(h.gd)$('g-due').value=h.gd;
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({filter,open:[...open],sel,notes:$('d-notes').value,gb:$('g-book').value,gt:$('g-text').value,gd:$('g-due').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
