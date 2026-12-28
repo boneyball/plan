@@ -36,13 +36,13 @@ const PLAN={
    "type": "Fiction"
   },
   {
-   "author": "Robert Greene",
+   "author": "Daron Acemoglu and James A. Robinson",
    "classic": false,
    "color": 3,
    "from": 1,
    "goal": "Learning",
    "id": "mastery",
-   "title": "Mastery",
+   "title": "Why Nations Fail",
    "to": 1,
    "type": "Nonfiction"
   },
@@ -286,7 +286,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-01-10",
    "id": "mastery-01-10",
-   "text": "Part I"
+   "text": "Preface, ch. 1–3"
   },
   {
    "book": "moby",
@@ -304,7 +304,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-01-17",
    "id": "mastery-01-17",
-   "text": "Part II"
+   "text": "Ch. 4–5"
   },
   {
    "book": "moby",
@@ -322,7 +322,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-01-24",
    "id": "mastery-01-24",
-   "text": "Part III"
+   "text": "Ch. 6–7"
   },
   {
    "book": "moby",
@@ -340,7 +340,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-01-31",
    "id": "mastery-01-31",
-   "text": "Part IV"
+   "text": "Ch. 8–9"
   },
   {
    "book": "moby",
@@ -358,7 +358,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-02-07",
    "id": "mastery-02-07",
-   "text": "Part V"
+   "text": "Ch. 10–12"
   },
   {
    "book": "moby",
@@ -376,7 +376,7 @@ const PLAN={
    "book": "mastery",
    "due": "2027-02-14",
    "id": "mastery-02-14",
-   "text": "Part VI (finish)"
+   "text": "Ch. 13–15 (finish)"
   },
   {
    "book": "endurance",
